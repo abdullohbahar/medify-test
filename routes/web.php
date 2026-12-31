@@ -30,6 +30,8 @@ Route::post('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterIte
 Route::get('/master-items/view/{kode}', [App\Http\Controllers\MasterItemsController::class, 'singleView']);
 Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsController::class, 'delete']);
 
+Route::get('/master-items/excel', [App\Http\Controllers\MasterItemsController::class, 'excel']);
+
 Route::prefix('/item-category')->group(function () {
     Route::get('/', [ItemCategoriesController::class, 'index'])->name('item-category.index');
 

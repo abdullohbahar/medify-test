@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\MasterItemsExport;
 use App\Models\ItemCategory;
 use App\Models\MasterItem;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class MasterItemsController extends Controller
 {
@@ -121,5 +123,10 @@ class MasterItemsController extends Controller
         $array = ['Obat', 'Alkes', 'Matkes', 'Umum', 'ATK'];
         $random = rand(0, 4);
         return $array[$random];
+    }
+
+    public function excel()
+    {
+        return Excel::download(new MasterItemsExport, 'master-item.xlsx');
     }
 }
