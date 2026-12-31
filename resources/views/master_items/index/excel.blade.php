@@ -17,7 +17,11 @@
         @foreach ($masterItems as $item)
         <tr>
             <td> {{ $no++ }}</td>
-            <td> {{ $item->itemCategory->nama }}</td>
+            <td>
+                @foreach ($item->itemCategory as $itemCategory)
+                    {{ $itemCategory->nama }} @if (!$loop->last), @endif
+                @endforeach
+            </td>
             <td> {{ $item->nama }}</td>
             <td> {{ $item->supplier }}</td>
             <td> {{ $item->harga }}</td>

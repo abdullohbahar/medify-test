@@ -14,6 +14,6 @@ class ItemCategory extends Model
 
     public function masterItems()
     {
-        return $this->hasMany(MasterItem::class, 'item_categories_id', 'id');
+        return $this->belongsToMany(MasterItem::class, 'master_item_categories', 'item_categories_id', 'master_items_id')->using(MasterItemCategory::class);
     }
 }

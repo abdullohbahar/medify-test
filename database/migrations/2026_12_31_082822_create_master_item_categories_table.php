@@ -13,8 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('master_items', function (Blueprint $table) {
-            $table->foreignId('item_categories_id')->refrences('id')->on('item_categories')->onDelete('cascade');
+        Schema::create('master_item_categories', function (Blueprint $table) {
+            $table->id();
+            $table->integer('master_items_id');
+            $table->integer('item_categories_id');
+            $table->timestamps();
         });
     }
 
@@ -25,8 +28,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('master_items', function (Blueprint $table) {
-            $table->foreignId('item_categories_id')->refrences('id')->on('item_categories')->onDelete('cascade');
-        });
+        Schema::dropIfExists('master_item_categories');
     }
 };

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\MasterItemsExport;
 use App\Models\ItemCategory;
 use App\Models\MasterItem;
+use App\Models\MasterItemCategory;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -71,13 +72,13 @@ class MasterItemsController extends Controller
             $kode = $data_item->kode;
         }
 
+
         $data_item->nama = $request->nama;
         $data_item->harga_beli = $request->harga_beli;
         $data_item->laba = $request->laba;
         $data_item->kode = $kode;
         $data_item->supplier = $request->supplier;
         $data_item->jenis = $request->jenis;
-        $data_item->item_categories_id = $request->item_categories_id;
 
         if ($request->hasFile('foto')) {
             $fotoPath = $request->file('foto')->store('master-items', 'public');
@@ -85,6 +86,8 @@ class MasterItemsController extends Controller
         }
 
         $data_item->save();
+
+        $data_item->ItemCategory()->sync($request->item_categories_id);
 
         return redirect('master-items');
     }

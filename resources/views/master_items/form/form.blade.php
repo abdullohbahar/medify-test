@@ -53,12 +53,14 @@
         </select>
     </div>
 
+    @php
+        $selectedCategoryIds = old('item_categories_id', $item->ItemCategory->pluck('id')->all());
+    @endphp
     <div class="form-group">
         <label>Item Category</label>
-        <select class="form-control" required name="item_categories_id">
-            <option @if($selected == '') selected @endif value="">--Pilih--</option>
+        <select class="form-control" required name="item_categories_id[]" multiple>
             @foreach ($itemCategories as $itemCategory)
-                <option @if($itemCategory->id == $item->item_categories_id) selected @endif value="{{ $itemCategory->id }}">{{ $itemCategory->nama }}</option>
+                <option @if(in_array($itemCategory->id, $selectedCategoryIds)) selected @endif value="{{ $itemCategory->id }}">{{ $itemCategory->nama }}</option>
             @endforeach
         </select>
     </div>
@@ -66,5 +68,4 @@
 
 
     <button class="btn btn-primary mt-3">Submit</button>
-
 </form>

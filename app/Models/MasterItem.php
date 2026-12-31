@@ -13,6 +13,6 @@ class MasterItem extends Model
 
     public function ItemCategory()
     {
-        return $this->belongsTo(ItemCategory::class, 'item_categories_id', 'id');
+        return $this->belongsToMany(ItemCategory::class, 'master_item_categories', 'master_items_id', 'item_categories_id')->using(MasterItemCategory::class);
     }
 }

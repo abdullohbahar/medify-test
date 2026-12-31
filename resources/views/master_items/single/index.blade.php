@@ -52,7 +52,11 @@
                         <tr>
                             <th>Kategori</th>
                             <td>:</td>
-                            <td>{{$data->itemCategory->nama}}</td>
+                            <td>
+                                @foreach ($data->itemCategory as $itemCategory)
+                                    {{ $itemCategory->nama }} @if (!$loop->last), @endif
+                                @endforeach
+                            </td>
                         </tr>
                     </table>
                     <a class="btn btn-info" href="{{url('master-items/form/edit')}}/{{$data->id}}">Edit</a>
