@@ -24,11 +24,11 @@ return new class extends Migration
             $table->timestamps();
         });
 
-	$user = new User;
-	$user->email = "123@123";
-	$user->name = "123";
-	$user->password = Hash::make("123");
-	$user->save();
+        $user = new User;
+        $user->email = "123@123";
+        $user->name = "123";
+        $user->password = Hash::make("123");
+        $user->save();
     }
 
     /**
