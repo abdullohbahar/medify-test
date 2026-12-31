@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ItemCategoriesController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -28,6 +29,18 @@ Route::post('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterIte
 
 Route::get('/master-items/view/{kode}', [App\Http\Controllers\MasterItemsController::class, 'singleView']);
 Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsController::class, 'delete']);
+
+Route::prefix('/item-category')->group(function () {
+    Route::get('/', [ItemCategoriesController::class, 'index'])->name('item-category.index');
+
+    Route::get('/form/{id?}', [ItemCategoriesController::class, 'form'])->name('item-category.form');
+    Route::get('/view/{kode}', [ItemCategoriesController::class, 'singleView'])->name('item-category.singleView');
+
+    Route::post('/create', [ItemCategoriesController::class, 'save'])->name('item-category.create');
+    Route::put('/update/{id}', [ItemCategoriesController::class, 'save'])->name('item-category.update');
+
+    Route::get('/delete/{id}', [ItemCategoriesController::class, 'delete'])->name('item-category.delete');
+});
 
 
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
