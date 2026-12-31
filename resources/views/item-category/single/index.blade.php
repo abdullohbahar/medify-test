@@ -13,7 +13,7 @@
                 <div class="card-body">
                     <table class="mb-3">
                         <tr>
-                            <th>Nama</th>
+                            <th><b>Nama</b></th>
                             <td>:</td>
                             <td>{{$data->nama}}</td>
                         </tr>
@@ -31,7 +31,7 @@
                         @endforeach
                     </table>
 
-
+                    <a class="btn btn-primary" href="{{route('item-category.exportPdf',$data->id)}}">Export PDF</a>
                     <a class="btn btn-info" href="{{route('item-category.form',$data->id)}}">Edit</a>
                     <a class="btn btn-danger" href="{{route('item-category.delete',$data->id)}}" onclick="return confirm('Are you sure you want to delete this item?');">Delete</a>
                 </div>

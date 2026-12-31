@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ItemCategory;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class ItemCategoriesController extends Controller
@@ -77,5 +78,19 @@ class ItemCategoriesController extends Controller
     {
         ItemCategory::find($id)->delete();
         return redirect()->route('item-category.index');
+    }
+
+    public function exportPdf($id)
+    {
+        $itemCategory = ItemCategory::where('id', $id)
+            ->with('masterItems')
+            ->first();
+
+        $data = [
+            'data' => $itemCategory
+        ];
+
+        $pdf = Pdf::loadView('item-category.single.pdf', $data);
+        return $pdf->download($itemCategory->nama . '.pdf');
     }
 }

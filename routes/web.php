@@ -40,6 +40,8 @@ Route::prefix('/item-category')->group(function () {
     Route::put('/update/{id}', [ItemCategoriesController::class, 'save'])->name('item-category.update');
 
     Route::get('/delete/{id}', [ItemCategoriesController::class, 'delete'])->name('item-category.delete');
+
+    Route::get('/pdf/{id}', [ItemCategoriesController::class, 'exportPdf'])->name('item-category.exportPdf');
 });
 
 
