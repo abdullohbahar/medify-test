@@ -72,6 +72,12 @@ class MasterItemsController extends Controller
         $data_item->kode = $kode;
         $data_item->supplier = $request->supplier;
         $data_item->jenis = $request->jenis;
+
+        if ($request->hasFile('foto')) {
+            $fotoPath = $request->file('foto')->store('master-items', 'public');
+            $data_item->foto = $fotoPath;
+        }
+
         $data_item->save();
 
         return redirect('master-items');
