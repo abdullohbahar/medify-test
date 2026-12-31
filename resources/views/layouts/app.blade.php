@@ -32,7 +32,8 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        <a class="me-3" href="{{ url('master-items') }}">Master Items</a>
+                        <a href="{{ route('item-category.index') }}">Item Category</a>
                     </ul>
 
                     <!-- Right Side Of Navbar -->

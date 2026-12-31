@@ -36,7 +36,7 @@
             <option @if($selected == 'Bukulapuk') selected @endif>Bukulapuk</option>
             <option @if($selected == 'TokoBagas') selected @endif>TokoBagas</option>
             <option @if($selected == 'E Commurz') selected @endif>E Commurz</option>
-            <optio @if($selected == 'Blublu') selected @endif>Blublu</optio>
+            <option @if($selected == 'Blublu') selected @endif>Blublu</option>
         </select>
     </div>
 
@@ -48,10 +48,22 @@
             <option @if($selected == 'Obat') selected @endif>Obat</option>
             <option @if($selected == 'Alkes') selected @endif>Alkes</option>
             <option @if($selected == 'Matkes') selected @endif>Matkes</option>
-            <optio @if($selected == 'Umum') selected @endif>Umum</option>
-            <optio @if($selected == 'ATK') selected @endif>ATK</option>
+            <option @if($selected == 'Umum') selected @endif>Umum</option>
+            <option @if($selected == 'ATK') selected @endif>ATK</option>
         </select>
     </div>
+
+    <div class="form-group">
+        <label>Item Category</label>
+        <select class="form-control" required name="item_categories_id">
+            <option @if($selected == '') selected @endif value="">--Pilih--</option>
+            @foreach ($itemCategories as $itemCategory)
+                <option @if($itemCategory->id == $item->item_categories_id) selected @endif value="{{ $itemCategory->id }}">{{ $itemCategory->nama }}</option>
+            @endforeach
+        </select>
+    </div>
+
+
 
     <button class="btn btn-primary mt-3">Submit</button>
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ItemCategory;
 use App\Models\MasterItem;
 use Illuminate\Http\Request;
 
@@ -38,10 +39,12 @@ class MasterItemsController extends Controller
     public function formView($method, $id = 0)
     {
         if ($method == 'new') {
-            $item = [];
+            $item = new MasterItem();
         } else {
             $item = MasterItem::find($id);
         }
+
+        $data['itemCategories'] = ItemCategory::all();
         $data['item'] = $item;
         $data['method'] = $method;
         return view('master_items.form.index', $data);
@@ -72,6 +75,7 @@ class MasterItemsController extends Controller
         $data_item->kode = $kode;
         $data_item->supplier = $request->supplier;
         $data_item->jenis = $request->jenis;
+        $data_item->item_categories_id = $request->item_categories_id;
 
         if ($request->hasFile('foto')) {
             $fotoPath = $request->file('foto')->store('master-items', 'public');
